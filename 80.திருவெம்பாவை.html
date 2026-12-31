@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>திருவெம்பாவை | சுரூபானந்த சோதி | தத்துவராயர்</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;600;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* ===== GOLDEN THEME PALETTE (matches index.html) ===== */
+            --color-gold-deep: #b8860b;
+            --color-gold: #FFD700;
+            --color-gold-grad-top: #f8d568;
+            --color-gold-grad-bottom: #f0bb2e;
+            --color-gold-pale: #fdf4d6;
+            --color-brown-dark: #5a3912;
+            --color-teal: #0b5e5e;
+            --color-rust: #b5451b;
+            --color-dark: #333333;
+            --color-light-bg: #FFF8E7;
+            --font-heading: 'Tiro Tamil', serif;
+            --font-body: 'Noto Sans Tamil', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-dark);
+            background-color: var(--color-light-bg);
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { color: var(--color-gold-deep); text-decoration: none; }
+        a:hover { text-decoration: underline; color: var(--color-rust); }
+
+        /* ===== NAVBAR - Golden Gradient (matches index.html) ===== */
+        .navbar {
+            background: linear-gradient(90deg, #c98f1f 0%, #e3b23c 50%, #c98f1f 100%) !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .navbar-brand {
+            color: #fff8e7 !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .navbar-nav .nav-link {
+            color: #3a2706 !important;
+            font-weight: 700;
+            font-size: 1.05em;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s ease, color 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            border-bottom: 2px solid #5a3912;
+            color: #fff !important;
+        }
+
+        /* ===== FOOTER - Golden Gradient (matches index.html) ===== */
+        .footer {
+            background: linear-gradient(90deg, #a8780f 0%, #d6a331 50%, #a8780f 100%);
+            color: #fff8e7;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+            margin-top: 40px;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.2);
+        }
+        .footer a { color: #3a2706; font-weight: 700; }
+
+        /* ================================================= */
+        /*         GOLDEN TRADITIONAL CARD UI (Hymn Style)     */
+        /* ================================================= */
+
+        .trad-wrapper {
+            padding: 10px 10px 40px;
+        }
+
+        .trad-card {
+            background: linear-gradient(180deg, var(--color-gold-grad-top) 0%, var(--color-gold-grad-bottom) 100%);
+            border-radius: 10px;
+            padding: 55px 25px 45px;
+            position: relative;
+            max-width: 920px;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+        }
+
+        /* Folded paper corner effect */
+        .trad-card::before,
+        .trad-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15));
+        }
+        .trad-card::before {
+            left: 0;
+            border-width: 0 0 34px 34px;
+            border-color: transparent transparent var(--color-gold-pale) transparent;
+        }
+        .trad-card::after {
+            right: 0;
+            border-width: 0 34px 34px 0;
+            border-color: transparent var(--color-gold-pale) transparent transparent;
+        }
+
+        .trad-subtitle {
+            text-align: center;
+            color: #2255aa;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .trad-title {
+            text-align: center;
+            color: var(--color-brown-dark);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+            margin-bottom: 4px;
+        }
+
+        .trad-translit {
+            text-align: center;
+            color: var(--color-brown-dark);
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            opacity: 0.85;
+        }
+
+        /* Ornamental divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 480px;
+            margin: 18px auto 28px;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--color-gold-deep);
+            opacity: 0.7;
+        }
+        .ornament-divider svg {
+            margin: 0 12px;
+            flex-shrink: 0;
+        }
+
+        .trad-meter {
+            text-align: center;
+            font-weight: 700;
+            color: var(--color-brown-dark);
+            margin: 5px 0 25px;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        }
+
+        .verse-block {
+            text-align: center;
+            margin: 0 auto 16px;
+            max-width: 760px;
+        }
+        .verse-line,
+        .verse-line-2 {
+            color: var(--color-teal);
+            font-weight: 600;
+            margin: 0;
+            font-size: clamp(0.95rem, 2.3vw, 1.08rem);
+            line-height: 1.9;
+        }
+        .verse-num {
+            color: var(--color-rust);
+            font-weight: 700;
+            margin-right: 2px;
+        }
+
+        .verse-divider {
+            border: none;
+            border-top: 1px dashed var(--color-gold-deep);
+            max-width: 680px;
+            margin: 0 auto 18px;
+            opacity: 0.55;
+        }
+
+        .trad-meter-sub {
+            text-align: center;
+            font-weight: 700;
+            color: var(--color-brown-dark);
+            margin: 35px 0 22px;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            border-top: 1px dashed var(--color-gold-deep);
+            padding-top: 25px;
+        }
+
+        .back-btn-wrap {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* Golden gradient back button (matches index.html buttons) */
+        .back-btn-wrap .btn {
+            background: linear-gradient(180deg, #e9c158, #c98f1f) !important;
+            color: #3a2706 !important;
+            border: none !important;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .back-btn-wrap .btn:hover {
+            background: linear-gradient(180deg, #f3d27a, #d9a637) !important;
+            color: #2a1c05 !important;
+            text-decoration: none;
+        }
+
+        /* ---------- Responsive tuning ---------- */
+        @media (max-width: 576px) {
+            .trad-card {
+                padding: 42px 15px 32px;
+                border-radius: 8px;
+            }
+            .trad-card::before { border-width: 0 0 24px 24px; }
+            .trad-card::after  { border-width: 0 24px 24px 0; }
+
+            .trad-title { font-size: 1.35rem; }
+            .trad-subtitle { font-size: 0.85rem; }
+            .trad-translit { font-size: 0.9rem; }
+
+            .verse-line, .verse-line-2 {
+                font-size: 0.92rem;
+                line-height: 1.8;
+            }
+
+            .ornament-divider svg { width: 70px; height: 26px; }
+        }
+
+        @media (max-width: 400px) {
+            .verse-line, .verse-line-2 { font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg sticky-top">
+            <div class="container-fluid container">
+                <a class="navbar-brand" href="index.html" style="font-family: var(--font-heading); font-size: 1.5em;">சுரூபானந்த சோதி</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border-color: #3a2706;">
+                    <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox=\'0 0 30 30\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath stroke=\'%233a2706\' stroke-width=\'2\' linecap=\'round\' linejoin=\'round\' d=\'M4 7h22M4 15h22M4 23h22\'/%3E%3C/svg%3E');"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html#home">முகப்பு</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#history">தத்துவராயர் வரலாறு</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#preaching">தத்துவ ஞான மார்க்கம்</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#about_religions">சமய சாத்திரம் வாசி பற்றி</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#songs">பாடல்கள்</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <div class="trad-wrapper">
+            <div class="trad-card">
+
+                <p class="trad-subtitle">தத்துவ ஞான மார்க்கம்</p>
+                <h2 class="trad-title">🙏 திருவெம்பாவை </h2>
+                <p class="trad-translit">குரு துரிய மகான் தத்துவராயர் அருளியது</p>
+
+                <div class="ornament-divider">
+                    <svg width="90" height="30" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                        <g fill="none" stroke="#9a6b2f" stroke-width="1.5">
+                            <path d="M10,20 C20,5 35,5 40,20 C35,35 20,35 10,20 Z"/>
+                            <circle cx="60" cy="20" r="5" fill="#9a6b2f" stroke="none"/>
+                            <path d="M110,20 C100,5 85,5 80,20 C85,35 100,35 110,20 Z"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="trad-meter">வெண்டளையான்வந்த இயற்றரவிணைக் கொச்சகக்கலிப்பா</p>
+
+                <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">1.</span>எல்லையிலாப்பாவகத்தா லெத்தனையோ காலமு நான்</p>
+                    <p class="verse-line-2">மல்கிய வல்வினையா மாயமலர்ப் பள்ளியிலே</p>
+                    <p class="verse-line-2">புல்லித் துயின்று புரையாய பொய்ப்பிறவித்</p>
+                    <p class="verse-line-2">தொல்லைக்கனவிற் றுயருழந்து சோர்வேனை</p>
+                    <p class="verse-line-2">யல்லிக் கமலத் தயன்மா லறிவரியான்</p>
+                    <p class="verse-line-2">கல்லைப் பிசைந்து கனியாக்கும் விச்சையினாற்</p>
+                    <p class="verse-line-2">சொல்லற்று நின்று சுடரு முணர்வாக்கி</p>
+                    <p class="verse-line-2">மெல்லத்தான் மிக்கானைப் பாடேலோ ரெம்பாவாய்</p>
+         
+                </div>
+                <hr class="verse-divider">
+
+                <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">2.</span>நில்லாத செல்வத்தை நித்த மெனுங்கருத்தாற்</p>
+                    <p class="verse-line-2">பொல்லா விஷயத்தே புக்குறங்கு கின்றேனைச்</p>
+                    <p class="verse-line-2">சொல்லான் மனத்தாற் றொடர்வரிய நற்சிவம்வந்</p>
+                    <p class="verse-line-2">தெல்லே யெழிறிகழு மேனி யது சாத்தி</p>
+                    <p class="verse-line-2">நல்லாளோர் பாகனாய் நாதன் வலஞ்சுழியான்</p>
+                    <p class="verse-line-2">வல்லாள னென்னை யெழுப்பி யுணர்வாக்கி</p>
+                    <p class="verse-line-2">யொல்லாத பாவனையி னுள்ளே யுறவழுத்தி</p>
+                    <p class="verse-line-2">யெல்லாங் கழற்றியவா பாடேலோ ரெம்பாவாய்</p>
+                    
+                </div>
+                <hr class="verse-divider">
+
+                
+                <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">3.</span>அஞ்ஞான மூடி யகல்கின்ற வாரிருளாம்</p>
+                    <p class="verse-line-2">பொய்ஞ்ஞால மென்னும் புரையிற் றுயிலாதே</p>
+                    <p class="verse-line-2">பைஞ்ஞா ணரையானற் பார்ப்பதியோர் பாகத்தா</p>
+                    <p class="verse-line-2">னெஞ்ஞான முங்கடந்த வெந்தை வலஞ்சுழியான்</p>
+                    <p class="verse-line-2">செஞ்ஞாயி றென்னத் திகழும்பொற் சேவடிக</p>
+                    <p class="verse-line-2">ளஞ்ஞான மாய வெழுந்ததுகா ணாயிழையீர்</p>
+                    <p class="verse-line-2">மெய்ஞ்ஞான மாகநமை வேதித்த மெய்யருளே</p>
+                    <p class="verse-line-2">பஞ்ஞா வுளமுருகிப் பாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">4.</span>அறியாமை யென்னு மழியாத மாயப்</p>
+                    <p class="verse-line-2">பிறியா வினையிலினந் துஞ்சுதியோ பேதாய்</p>
+                    <p class="verse-line-2">முறியாத வின்ப முழுவெள்ள முன்னோன்</p>
+                    <p class="verse-line-2">செறிவாரைத் தானாகச் செய்யும் பெருமான்</p>
+                    <p class="verse-line-2">சிறியோமை யாண்டருளுந் தேசிகனாய் வந்தான்</p>
+                    <p class="verse-line-2">வெறியார் குழன்மடவாய் வெய்ய விருண்மாண்ட</p>
+                    <p class="verse-line-2">தறிவா யெழுந்ததுகா ணானந்த வெள்ளக்</p>
+                    <p class="verse-line-2">குறையா நிறைவினையே கூறேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">5.</span>கோதாடு மின்சொற் குதலைக் கிளிமொழியார்</p>
+                    <p class="verse-line-2">வேதாள மையலிலே வீழ்ந்தே கிடப்பேனை</p>
+                    <p class="verse-line-2">ஞாதா வருஞ்சிவ னாதன் வலஞ்சுழியான்</p>
+                    <p class="verse-line-2">பாதார விந்தப் பராவமிழ் தம்பணித்து</p>
+                    <p class="verse-line-2">மாதா வெனமுன்னி வந்தெடுத்தாட் கொண்டருளிப்</p>
+                    <p class="verse-line-2">பாதாள மேழுலகு மேனிலமும் பாவெவையு</p>
+                    <p class="verse-line-2">நீதா னெனவருளி நித்தமாந் தன்னிலைமை</p>
+                    <p class="verse-line-2">யோதாமை யோதியவா பாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">6.</span>மேன்மைகுலங் கல்வி விழுப்ப மெனுஞ் செருக்கான்</p>
+                    <p class="verse-line-2">மானமெனு மையலுளே வாளா கழிவேனை</p>
+                    <p class="verse-line-2">நான்மறைக ணாடரிய நற்சிவனோர் மானுடனாய்</p>
+                    <p class="verse-line-2">வானவருங் காணா மலரடியென் சென்னிமிசைத்</p>
+                    <p class="verse-line-2">தானமர வைத்துத் தமியேனை யாண்டருளி</p>
+                    <p class="verse-line-2">ஞானமுடன் ஞேயமற ஞாதுருவஞ் ஞானமழித்</p>
+                    <p class="verse-line-2">தான முழுதினையு மங்கே யறவிழுங்கித்</p>
+                    <p class="verse-line-2">தான்முழுது மானவா பாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">7.</span>மண்ணாகி வானாய் வளியா யெரிநீரா</p>
+                    <p class="verse-line-2">யெண்ணாகி யெல்லா வுயிர்க்குயிராய் நின்றானை</p>
+                    <p class="verse-line-2">நண்ணாது நாயே னடலைப் பிறவிதனிற்</p>
+                    <p class="verse-line-2">புண்மூடி வைத்த புழுவார் குரம்பையினின்</p>
+                    <p class="verse-line-2">றெண்ணா தழிவேனை யெந்தை வலஞ்சுழியான்</p>
+                    <p class="verse-line-2">கண்ணா ரமிழ்தன் கழல்காட்டி யாண்டருளி</p>
+                    <p class="verse-line-2">யுண்ணே ருணர்வாக்கி யோர்வரிய பாவனையும்</p>
+                    <p class="verse-line-2">பண்ணா வழித்தானைப் பாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">8.</span>முத்தனை மூலத் தனிச்சுடரை முற்றுமாஞ்</p>
+                    <p class="verse-line-2">சுத்தனைச் சோதி சுரூபானந் தக்கடலை</p>
+                    <p class="verse-line-2">யெத்தன்மை யோருக்கு மெய்தரிய சேவடியை</p>
+                    <p class="verse-line-2">யித்தன்மை யோர்சிறியோ ரென்னா தளித்தருளும்</p>
+                    <p class="verse-line-2">பித்தனைப் பேத மபேத முபயமற</p>
+                    <p class="verse-line-2">வொத்துணர்வே யாக்கி யொழியா நிறைவளித்த</p>
+                    <p class="verse-line-2">நித்தனை நின்மலனை நீடொளியை நிர்க்குணனை</p>
+                    <p class="verse-line-2">யத்தனை பாரமிழ்தைப் பாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">9.</span>தானே முழுதாய்க் ததைத்துமுத லிற்சிதையா</p>
+                    <p class="verse-line-2">வானோர் பெருமான் வலஞ்சுழியா னென்றென்றே</p>
+                    <p class="verse-line-2">னூனே யரும்பி விழுந்தெழுந் தோவலறேன்</p>
+                    <p class="verse-line-2">வானோரு மண்ணோறு மற்றெவருந் தாமறியாத்</p>
+                    <p class="verse-line-2">தேனார் மலரடியென் சென்னி யினிற்பொறித்து</p>
+                    <p class="verse-line-2">நானாகி நின்ற நடுவு நிலையழித்துத்</p>
+                    <p class="verse-line-2">தேனே யமிழ்தமே கன்னல்சே ரின்சுவையே</p>
+                    <p class="verse-line-2">கோனேயாய் நின்றவா கூறேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">10.</span>கல்வியெனும் பல்கடலிற் கானலமிழ் தம்பருகி</p>
+                    <p class="verse-line-2">யெல்லையில் பல்சமயத் தெய்த்தே கழிவேனை</p>
+                    <p class="verse-line-2">யல்லலறத் தன்கருணை யாரமிழ்தத் துள்ளழுத்தி</p>
+                    <p class="verse-line-2">நல்ல மலர்ப்பாத நாயேற் கினிதளித்துச்</p>
+                    <p class="verse-line-2">செல்ல லறத்திருத்தித் தேற்றி யுணர்வாக்கி</p>
+                    <p class="verse-line-2">மெல்ல வியோமத் தழுத்திமிகு வேதகத்தே</p>
+                    <p class="verse-line-2">செல்ல வளித்த சிவபெருமான் றன்கருணை</p>
+                    <p class="verse-line-2">யெல்லை யிலாதவா பாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">11.</span>கற்போலு நெஞ்சங் கரையக் கருதரியா</p>
+                    <p class="verse-line-2">னிப்பா லுருவாகி யென்னுட் புகுந்தருளித்</p>
+                    <p class="verse-line-2">தற்பாற் படுத்திச் சதுரழித்துத் தானெனக்குச்</p>
+                    <p class="verse-line-2">சொற்பான் மனப்பாற் சுருதிப்பா லென்றியம்பு</p>
+                    <p class="verse-line-2">மப்பாலைக் கப்பாலவ் வானந்த மாக்கியவப்</p>
+                    <p class="verse-line-2">பொற்பே நினைந்து பதைத்தலறிப் போதகன</p>
+                    <p class="verse-line-2">வப்பா வடியேனை யாண்டசுரூ பானந்தா</p>
+                    <p class="verse-line-2">வொப்பாரி லாதேயென் றாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">12.</span>களியாத வின்பக் களியாகு மன்பர்க்</p>
+                    <p class="verse-line-2">கொளியாகு மல்லாதார்க் குள்ளத்தே நின்றும்</p>
+                    <p class="verse-line-2">வெளியாகா னாயேனை மீட்டவா சொல்லிக்</p>
+                    <p class="verse-line-2">களியாது பாவியேன் கல்லென்ன நெஞ்சி</p>
+                    <p class="verse-line-2">னொளியாகி யுண்ணின் றுருக்கிக் கரைத்தா</p>
+                    <p class="verse-line-2">னளியோ வளவில்லை யந்தோ தரியேன்</p>
+                    <p class="verse-line-2">றெளிவாகி யொத்துணர்வாய்த் தேனூறுஞ் செய்ய</p>
+                    <p class="verse-line-2">வளிசே ரமிழ்தைமுகந் தாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">13.</span>ஒன்றாகி வேறா யுருவா யருவாகி</p>
+                    <p class="verse-line-2">யன்றாகி யாமா யழிவாகி யாக்கமுமாய்க்</p>
+                    <p class="verse-line-2">குன்றாத சீராய்க் குறைவாய் நிறைவாகி</p>
+                    <p class="verse-line-2">நின்றா னுயிர்கட் குயிரா யொழிவின்றி</p>
+                    <p class="verse-line-2">யென்றாலெ னெம்மைப்போன் மானிடனாய் வந்தருளிப்</p>
+                    <p class="verse-line-2">பொன்றாமை நாயேனைப் போதம் வடிவாகத்</p>
+                    <p class="verse-line-2">தன்றா ளிணையருளி லல்லது சரவொண்ணா</p>
+                    <p class="verse-line-2">வென்றாதை யென்ன சென் றாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">14.</span>எங்கோன் வலஞ்சுழியா னென்றென் றிராப்பகலா</p>
+                    <p class="verse-line-2">நங்கோல் வளைசோர நாயேற்கு முன்வந்து</p>
+                    <p class="verse-line-2">தங்கோலங் காட்டித் தமியேற் கறிவருளி</p>
+                    <p class="verse-line-2">யங்கே யமிழ்தூறு மானந்தத் துட்கலந்</p>
+                    <p class="verse-line-2">திங்கே யெமைச்செய்த தென்னென் றெடுத்துரைப்போ</p>
+                    <p class="verse-line-2">மங்கோ ரவனை யறியாதார் மாலயனா</p>
+                    <p class="verse-line-2">மிங்கே யிவரறிதல் பித்தென் றுலகாற்ற</p>
+                    <p class="verse-line-2">னங்கோ னருட்கடல் சேர்ந் தாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">15.</span>ஆரா வமிழ்தை யடியேற் கெளிவந்த</p>
+                    <p class="verse-line-2">பேரா வொளியைப் பிதற்றி நினைதோறு</p>
+                    <p class="verse-line-2">நீரா வுருகியெ னாவி நெடுங்கண்கள்</p>
+                    <p class="verse-line-2">சோரா விதிர்விதிராச் சொற்றளர்ந்து மெய்யரும்பத்</p>
+                    <p class="verse-line-2">தாரா யெனவலறேன் றாபரியேன் மேன்மேலு</p>
+                    <p class="verse-line-2">மாராக நாலுன் னடியார்கண் முன்னந்தோ</p>
+                    <p class="verse-line-2">தீராத தீவினையைத் தீர்த்த சிவக்கனியே</p>
+                    <p class="verse-line-2">யாராத வன்பை யருளேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">16.</span>பொன்னா ரடியானே போற்றினர்க்கு மெய்ப்பொருளே</p>
+                    <p class="verse-line-2">யன்னா ரமிழ்தத் திரளே யடியேனைக்</p>
+                    <p class="verse-line-2">கன்னா ருரித்த கருணைத் தடங்கடலே</p>
+                    <p class="verse-line-2">யன்னேநா னாவா தரியே னழிந்தொழிந்தேன்</p>
+                    <p class="verse-line-2">பன்னா வமிழ்தப் பரங்கருணைத் தேன்பருகி</p>
+                    <p class="verse-line-2">நின்னா வடியவரு நீயு மெழுந்தருளி</p>
+                    <p class="verse-line-2">யென்னாவ றீர வெழிலாருங் கூட்டத்தை</p>
+                    <p class="verse-line-2">மன்னே யருண்மற்று வேண்டேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">17.</span>வானோர் பிரமன் புரந்தரன்மான் மற்றெவருங்</p>
+                    <p class="verse-line-2">கானே படர்ந்துலர்ந்தும் புற்றெழுந்துங் காண்பரியா</p>
+                    <p class="verse-line-2">னூனே வடிவா யுழலுமெனைத் தான்வந்து</p>
+                    <p class="verse-line-2">தேனார் மலரடியென் சென்னி யினிற்சேர்த்து </p>
+                    <p class="verse-line-2">நானேநீ யென்றருளி நம்மையழித் தாட்கொண்ட</p>
+                    <p class="verse-line-2">கானே யமிழ்தே கருப்பே யெனவிரும்பி</p>
+                    <p class="verse-line-2">யூனே யுருகி யொழியாத நற்சுரூபத்</p>
+                    <p class="verse-line-2">தேனே பருகிமகிழ்ந் தாடேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">18.</span>தோற்றும் பொருண்முழுது மென்கண்ணிற் றோற்றிய</p>
+                    <p class="verse-line-2">னாற்ற வவைமுழுதும் யானே பிறிதில்லைத்</p>
+                    <p class="verse-line-2">தோற்றும் பொருளுஞ் சுரூப மெனவுரைத்தா</p>
+                    <p class="verse-line-2">யேற்றிய விப்பொருணீ யாமாறெ னென்றார்க்குத்</p>
+                    <p class="verse-line-2">தோற்றுவதுன் கண்ணாலே பார்த்துத் துணியினல்லாற்</p>
+                    <p class="verse-line-2">சாற்றுவ தென்னந்தோ சங்கரா வாற்றுகிலேன்</p>
+                    <p class="verse-line-2">றேற்றத் தெளிவே திகழ்ந்துருகா வென்மனக்க</p>
+                    <p class="verse-line-2">லூற்றத்தை யொல்க வுருகேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">19.</span>அண்ணா வமிழ்தே யடியேனை யாண்டருளிக்</p>
+                    <p class="verse-line-2">கண்ணாகி யென்றன் கருத்தழித்த கற்பகமே</p>
+                    <p class="verse-line-2">யுண்ணா வமிழ்தே யுடையானே யுன்றனைநான்</p>
+                    <p class="verse-line-2">கண்ணாரக் கண்டு களித்தேன் கருதரியாய்</p>
+                    <p class="verse-line-2">பெண்ணோ வலியுருவோ வாணோ பிறவெவையோ</p>
+                    <p class="verse-line-2">வெண்ணோ வியாதென்றார்க் கென்னுரைக்கே னெம் பெருமான்</p>
+                    <p class="verse-line-2">விண்ணோ ரயர வினையேனை யாண்டதிற</p>
+                    <p class="verse-line-2">மண்ணா வடியேற் கருளேலோ ரெம்பாவாய்</p>
+                </div>
+                <hr class="verse-divider">
+
+                 <div class="verse-block">
+                    <p class="verse-line"><span class="verse-num">20.</span>போற்றியென் சென்னி பொறித்த நற்சேவடிகள்</p>
+                    <p class="verse-line-2">போற்றியென் சிந்தைப் புரையறுத்த பொன்னடிகள்</p>
+                    <p class="verse-line-2">போற்றியென் னுள்ளம் புகுந்த பலரடிகள்</p>
+                    <p class="verse-line-2">போற்றியென் னுள்ள மழித்தசெம் பொற்கழல்கள்</p>
+                    <p class="verse-line-2">போற்றி யுணர்வாகி நின்றபொற் றாமரைகள்</p>
+                    <p class="verse-line-2">போற்ற வியோமமுமாய்ப் போய்மிகுத்த பூங்கழல்கள்</p>
+                    <p class="verse-line-2">போற்றி குறையா நிறையாத பேரின்பம்</p>
+                    <p class="verse-line-2">போற்றிப் புகழ்ந்துருகி யாடேலோ ரெம்பாவாய்</p>
+                </div>
+
+
+               
+                <p class="trad-meter-sub"></p>
+
+                <div class="verse-block">
+                    <p class="verse-line"></p>
+                    <p class="verse-line-2"></p>
+                    <p class="verse-line-2"></p>
+                    <p class="verse-line-2"></p>
+                </div>
+
+            </div>
+
+            <div class="back-btn-wrap">
+                <a href="index.html#songs" class="btn btn-lg">← பாடல்கள் பட்டியலுக்குத் திரும்புக</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="mb-1">&copy; 2026 தத்துவ ஞான மார்க்கம் | Mahan Thathuvarayar | சுரூபானந்த சோதி</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
