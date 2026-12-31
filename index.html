@@ -108,6 +108,15 @@
             font-style: normal;
         }
 
+        .hero-image {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 10px;
+            display: block;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+        }
+
         /* 3. Main Content Area */
         .section {
             padding: 60px 0;
@@ -293,8 +302,10 @@
             .content-card::before { border-width: 0 0 20px 20px; }
             .content-card::after  { border-width: 0 20px 20px 0; }
 
+            .hero { padding: 50px 16px; }
             .hero h1 { font-size: 2.1em; }
             .hero p { font-size: 1.1em; }
+            .hero-image { max-width: 200px; }
 
             .song-item { padding: 16px 14px; }
             .song-text { font-size: 0.88em; }
@@ -327,6 +338,7 @@
 
     <main>
         <section id="home" class="hero">
+            <img src="Mahan_Thathuvarayar.png" alt="மகான் தத்துவராயர்" class="hero-image mb-3">
             <h1 class="display-2">தத்துவ ஞான மார்க்கம்</h1>
             <p class="lead">"சாதல் பிறத்தல் என்னும் இரு வினையில் இருந்து விடுதலை"</p>
             <p class="tamil-name h4">குரு துரிய மகான் தத்துவராயர்</p>
